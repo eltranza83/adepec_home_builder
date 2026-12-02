@@ -80,9 +80,9 @@ function renderPortfolio(container) {
             const shortLabel = home.specs?.addressText || home.title;
             return `<a href="#${home.id}" class="jump-pill${idx === 0 ? " active" : ""}" data-jump-target="${home.id}">${shortLabel} <span class="jump-pill-count">(${totalPhotos} photos)</span></a>`;
           }).join("")}
-          <a href="#crafted-legacy" class="jump-pill" data-jump-target="crafted-legacy">Sold Legacy</a>
+          <a href="#crafted-legacy" class="jump-pill" data-jump-target="crafted-legacy">Sold legacy</a>
         </div>
-        <a href="index.html#gallery-contact" class="jump-bar-cta">Schedule a Tour &rarr;</a>
+        <a href="index.html#gallery-contact" class="jump-bar-cta">Schedule a tour &rarr;</a>
       </div>
     </nav>
   `;
@@ -98,7 +98,6 @@ function renderPortfolio(container) {
     htmlContent += `
     <section class="portfolio-home-section" id="${home.id}">
       <div class="home-section-header reveal-on-scroll">
-        <span class="section-tag">${home.tagline} &middot; Falcon's Cove</span>
         <h2>${home.title}</h2>
         <p>${home.description}</p>
       </div>
@@ -128,7 +127,7 @@ function renderPortfolio(container) {
                     <span class="bento-more-count">+${totalPhotos - 4}</span>
                     <span class="bento-more-text">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-                      View All ${totalPhotos} Photos
+                      View all ${totalPhotos} photos
                     </span>
                   </button>
                 </div>`;
@@ -189,7 +188,7 @@ function renderPortfolio(container) {
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
               View on Google Maps
             </a>` : ""}
-            <a href="index.html?interest=${encodeURIComponent(`${home.title} (Available)`)}#gallery-contact" class="portfolio-inquire-link link-hover">Inquire About This Home &rarr;</a>
+            <a href="index.html?interest=${encodeURIComponent(`${home.title} (Available)`)}#gallery-contact" class="portfolio-inquire-link link-hover">Inquire about this home &rarr;</a>
           </div>
         </div>
       </div>
@@ -198,7 +197,6 @@ function renderPortfolio(container) {
       <div class="portfolio-specs-grid">
         ${home.specs ? `
         <div class="build-specs-card reveal-on-scroll">
-          <span class="section-tag">Specifications</span>
           <h4>Sizing &amp; Layout</h4>
           <table class="specs-table" style="margin-top: 0;">
             <tr><td>Total Slab Footprint</td><td><strong>${home.specs.slab}</strong></td></tr>
@@ -222,7 +220,6 @@ function renderPortfolio(container) {
 
         ${home.features ? home.features.map(feat => `
         <div class="build-specs-card reveal-on-scroll">
-          <span class="section-tag">${feat.tagline}</span>
           <h4>${feat.title}</h4>
           <ul class="features-list" style="margin-top: 0;">
             ${feat.items.map(item => `<li>${item}</li>`).join("")}
@@ -273,9 +270,8 @@ function renderPortfolio(container) {
   <section class="sold-showcase-section" id="crafted-legacy">
     <div class="sold-showcase-container">
       <div class="reveal-on-scroll">
-        <span class="section-tag">Our Crafted Legacy</span>
-        <h2>Signature <em>Completed Homes</em></h2>
-        <p class="sold-intro">A showcase of past homes we’ve built—each designed with timeless style, natural light, and lasting finishes.</p>
+        <h2>Signature Completed Homes</h2>
+        <p class="sold-intro">A showcase of past homes we’ve built, each designed with timeless style, natural light, and lasting finishes.</p>
       </div>
 
       ${soldHomes.map(home => `
@@ -285,7 +281,7 @@ function renderPortfolio(container) {
             <h3>${home.title}</h3>
             <p>${home.description}</p>
           </div>
-          <span class="sold-pill">Sold</span>
+          <span class="sold-status-label">Sold</span>
         </div>
 
         <div class="sold-grid">

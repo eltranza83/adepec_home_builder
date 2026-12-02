@@ -191,6 +191,15 @@ export function initCopyrightYear() {
  * Initializes Fullscreen Navigation Overlay & Hamburger Toggle
  */
 export function initNavMenu() {
+  const header = document.querySelector("header");
+  if (header) {
+    const syncHeaderState = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 36);
+    };
+    syncHeaderState();
+    window.addEventListener("scroll", syncHeaderState, { passive: true });
+  }
+
   const menuBtn = document.getElementById("menu-btn");
   const menuOverlay = document.getElementById("menu-overlay");
   const menuBtnText = document.getElementById("menu-btn-text");

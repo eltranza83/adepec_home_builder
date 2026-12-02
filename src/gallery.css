@@ -79,7 +79,7 @@ section.contact {
   border-radius: 4px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-  transition: all 0.4s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
   max-width: 100%;
 }
@@ -1315,7 +1315,7 @@ section.contact {
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  transition: all 0.25s ease;
+  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jump-pill:hover {
@@ -2142,7 +2142,7 @@ dialog.gallery-sheet-dialog::backdrop {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  transition: all 0.3s ease;
+  transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   min-height: 44px;
 }
 
@@ -2236,7 +2236,7 @@ dialog.gallery-sheet-dialog::backdrop {
   justify-content: center;
   cursor: pointer;
   z-index: 5002;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
 }
 
@@ -2525,3 +2525,795 @@ footer.site-footer {
     gap: 8px;
   }
 }
+
+/* ==========================================================================
+   GEMINI FRONTEND DESIGN — ARCHITECTURAL REFINEMENT
+   2-font page discipline (Cormorant Garamond + Inter), 3-size body scale,
+   borderless hero header, sentence-case UI, tabular-nums, brisk motion.
+   (Intro #loader and #inquiry-form intentionally preserved untouched.)
+   ========================================================================== */
+:root {
+  --font-cinzel: var(--font-sans);
+  --text-heading: clamp(2.1rem, 3.2vw, 3.1rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Borderless Header over Full-Bleed Hero & Sentence-Case Nav */
+header {
+  border-bottom: none;
+}
+
+.desktop-nav a {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(247, 247, 248, 0.88);
+  transition: color 0.2s var(--ease-architectural);
+}
+
+.desktop-nav a:hover {
+  color: #E8DEC8;
+}
+
+.nav-toggle {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* 2. Monumental Hero Composition (Clean Full-Bleed Depth) */
+.hero {
+  min-height: 100dvh;
+}
+
+.hero-background::after {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 12, 14, 0.42) 0%,
+    rgba(11, 12, 14, 0.22) 40%,
+    rgba(11, 12, 14, 0.84) 100%
+  );
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 7.2vw, 6.8rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.028em;
+  margin-bottom: 28px;
+}
+
+.hero-desc {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  max-width: 48ch;
+  color: rgba(247, 247, 248, 0.88);
+}
+
+.cta-button {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  transition: background-color 0.22s var(--ease-architectural),
+              color 0.22s var(--ease-architectural),
+              border-color 0.22s var(--ease-architectural),
+              transform 0.22s var(--ease-architectural);
+}
+
+/* 3. Strict 3-Size Body Hierarchy Below the Hero */
+#residences .showcase-header h2,
+.approach-copy h2,
+.enclave-opt2-title,
+#showcase .showcase-header h2,
+.contact-info h2,
+.home-section-header h2,
+.sold-showcase-container h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+}
+
+.portfolio-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6vw, 5.4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.portfolio-hero .subtitle,
+.home-section-header p,
+.card-details-text,
+.approach-feature-item p,
+.enclave-opt2-desc,
+.contact-lead,
+.sold-intro,
+.sold-home-title-bar p,
+.features-list li {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+/* Differentiate subheadings via font family, weight & color — not random sizes */
+.project-title,
+.approach-feature-item h3,
+.build-specs-card h4,
+.sold-home-title-bar h3 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+/* Consistent Small UI / Metadata Step (--text-sm = 0.875rem, >= 14px) */
+#residences .showcase-header > div:last-child,
+#showcase .showcase-header > div:last-child,
+.card-status-label,
+.spec-item,
+.site-plan-label,
+.site-plan-note,
+.site-plan-street,
+.site-plan-caption,
+.lot-status,
+.contact-meta-note,
+.footer-heading,
+.footer-tagline,
+.footer-appt-note,
+.footer-bilingual,
+.footer-contact-list,
+.footer-nav-list,
+.site-footer-bottom,
+.jump-pill,
+.jump-bar-cta,
+.bento-tile-label,
+.bento-more-text,
+.card-map-link,
+.portfolio-inquire-link,
+.specs-table td,
+.gallery-sheet-tag,
+.gallery-sheet-close,
+.gallery-sheet-caption,
+.photo-caption h5,
+.sold-tag,
+.menu-info h4 {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* Tabular Numerals for Prices, Dimensions, Lot Numbers & Photo Counts */
+.card-price,
+.spec-item,
+.specs-table,
+.lot-num,
+.jump-pill-count,
+.bento-more-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-price {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Sentence-Case Action Buttons & Brisk Transitions */
+#residences .view-specs-btn,
+#showcase .view-specs-btn,
+.enclave-waitlist-btn {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  transition: background-color 0.22s var(--ease-architectural),
+              color 0.22s var(--ease-architectural),
+              border-color 0.22s var(--ease-architectural),
+              transform 0.22s var(--ease-architectural);
+}
+
+/* Plain Typographic Metadata (Replaces Decorative Pills / Beacons) */
+.enclave-meta-line {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #C8B69A;
+  margin: 0 0 18px;
+  letter-spacing: 0.01em;
+}
+
+.sold-status-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #C8B69A;
+  white-space: nowrap;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   ARCHITECTURAL STUDIO ELITE — VISUAL LEAP (PORT 5174 PREVIEW)
+   Sticky obsidian glass header, horizon-anchored cinema hero, alternating
+   unboxed editorial residence spreads, high-contrast obsidian Approach band,
+   sunlit limestone Northwood drafting plat, and gallery-plate Legacy diptych.
+   (#loader and #inquiry-form remain 100% untouched.)
+   ========================================================================== */
+
+/* 1. Sticky Obsidian Glass Header */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.28s var(--ease-architectural),
+              border-color 0.28s var(--ease-architectural),
+              backdrop-filter 0.28s var(--ease-architectural);
+}
+
+header .header-inner {
+  padding: 26px 0;
+  transition: padding 0.28s var(--ease-architectural);
+}
+
+header.is-scrolled {
+  background: rgba(10, 11, 13, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: rgba(217, 200, 176, 0.14);
+}
+
+header.is-scrolled .header-inner {
+  padding: 15px 0;
+}
+
+/* 2. Cinema-Grade Horizon Hero (Let the Architecture Command the Upper Frame) */
+.hero {
+  justify-content: flex-end;
+  padding-top: 120px;
+  padding-bottom: clamp(48px, 7.5vh, 92px);
+  height: 100dvh;
+  min-height: 640px;
+}
+
+.hero-background img {
+  opacity: 0.92;
+  object-position: center 26%;
+}
+
+.hero-background::after {
+  background: linear-gradient(
+    180deg,
+    rgba(9, 10, 12, 0.56) 0%,
+    rgba(9, 10, 12, 0.14) 30%,
+    rgba(9, 10, 12, 0.18) 54%,
+    rgba(9, 10, 12, 0.90) 86%,
+    rgba(9, 10, 12, 0.97) 100%
+  );
+}
+
+.hero-content {
+  max-width: 1440px;
+}
+
+.hero h1 {
+  font-size: clamp(3.9rem, 8vw, 7.6rem);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.036em;
+  margin-bottom: 28px;
+  color: #ffffff;
+  text-shadow: 0 12px 44px rgba(0, 0, 0, 0.35);
+}
+
+.hero-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 46ch;
+  color: rgba(247, 247, 248, 0.9);
+  margin: 0;
+}
+
+.hero .cta-button {
+  background: #D9C8B0;
+  color: #0b0c0e;
+  border: 1px solid #D9C8B0;
+  padding: 15px 30px;
+  border-radius: 2px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.hero .cta-button:hover {
+  background: #EFE4D2;
+  border-color: #EFE4D2;
+  color: #0b0c0e;
+  transform: translateY(-2px);
+}
+
+/* 3. Available Residences — Full-Width Alternating Editorial Spreads */
+#residences {
+  background: #f5f1ea;
+  padding-top: clamp(88px, 9vw, 136px);
+  padding-bottom: clamp(88px, 9vw, 136px);
+  border-top: none;
+  border-bottom: none;
+}
+
+#residences .showcase-header {
+  max-width: 1440px;
+  padding-bottom: 40px;
+  margin-bottom: 0;
+  border-bottom: none;
+  align-items: flex-end;
+}
+
+#residences .showcase-header h2 {
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  letter-spacing: -0.028em;
+}
+
+#residences .sample-photos {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+#residences .project-card {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(20, 22, 25, 0.14);
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(44px, 5.5vw, 76px) 0;
+  overflow: visible;
+}
+
+#residences .project-card:last-child {
+  border-bottom: 1px solid rgba(20, 22, 25, 0.14);
+}
+
+#residences .project-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: rgba(20, 22, 25, 0.14);
+}
+
+/* Alternating Editorial Rhythm: 2nd residence flips photo to the right */
+#residences .project-card:nth-child(even) {
+  grid-template-columns: 1fr 1.38fr;
+}
+
+#residences .project-card:nth-child(even) .project-img-wrapper {
+  order: 2;
+}
+
+#residences .project-card:nth-child(even) .project-details {
+  order: 1;
+}
+
+#residences .project-img-wrapper {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 3px;
+  border: none;
+  background: #e5dfd3;
+  box-shadow: 0 24px 56px rgba(18, 20, 24, 0.11);
+}
+
+#residences .project-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-architectural);
+}
+
+#residences .project-card:hover img[src*="9908"],
+#residences .project-card:hover img[src*="9905"] {
+  transform: scale(1.135);
+}
+
+#residences .project-details {
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#residences .card-meta-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(20, 22, 25, 0.12);
+  margin: 0;
+}
+
+#residences .card-price {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #141619;
+}
+
+#residences .project-title {
+  font-size: clamp(2rem, 3vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #141619;
+  margin: 0;
+}
+
+#residences .card-specs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(20, 22, 25, 0.1);
+  border-bottom: 1px solid rgba(20, 22, 25, 0.1);
+  margin: 0;
+}
+
+#residences .card-details-text {
+  color: #3f434a;
+  margin: 0;
+}
+
+#residences .card-actions {
+  margin-top: 6px;
+}
+
+#residences .project-card a.view-specs-btn,
+#residences .project-card a.view-specs-btn:visited {
+  background: #141619;
+  color: #f5f1ea !important;
+  border: 1px solid #141619;
+  padding: 14px 28px;
+  border-radius: 2px;
+}
+
+#residences .project-card a.view-specs-btn:hover {
+  background: #926f29;
+  border-color: #926f29;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* 4. The Adepec Approach — High-Contrast Deep Obsidian Monograph Band */
+section.approach-section#approach {
+  background: #0d0f12;
+  color: #f4f1ea;
+  padding-top: clamp(96px, 9.5vw, 144px);
+  padding-bottom: clamp(96px, 9.5vw, 144px);
+  border-top: 1px solid rgba(217, 200, 176, 0.16);
+  border-bottom: 1px solid rgba(217, 200, 176, 0.16);
+}
+
+#approach .approach-grid {
+  max-width: 1440px;
+  gap: clamp(40px, 5vw, 80px);
+  align-items: center;
+}
+
+#approach .approach-copy h2 {
+  color: #ffffff;
+  font-size: clamp(2.4rem, 3.8vw, 3.6rem);
+  margin-bottom: 36px;
+}
+
+#approach .approach-features-grid {
+  gap: 28px 36px;
+  margin-bottom: 40px;
+}
+
+#approach .approach-feature-item {
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(217, 200, 176, 0.22);
+  border-radius: 0;
+  padding: 18px 0 0;
+  box-shadow: none;
+}
+
+#approach .approach-feature-item h3 {
+  color: #E8DEC8;
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+}
+
+#approach .approach-feature-item p {
+  color: rgba(244, 241, 234, 0.74);
+}
+
+#approach .cta-button {
+  background: transparent;
+  color: #E8DEC8;
+  border: 1px solid rgba(217, 200, 176, 0.45);
+  padding: 14px 28px;
+  border-radius: 2px;
+}
+
+#approach .cta-button:hover {
+  background: #D9C8B0;
+  border-color: #D9C8B0;
+  color: #0b0c0e;
+  transform: translateY(-1px);
+}
+
+#approach .approach-bento-item {
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+}
+
+/* 5. Northwood Trails III — Warm Architectural Limestone Drafting Band */
+section.enclave-opt2-section#upcoming-enclave {
+  background: #eae4d8;
+  color: #141619;
+  padding-top: clamp(92px, 9vw, 136px);
+  padding-bottom: clamp(92px, 9vw, 136px);
+}
+
+#upcoming-enclave .enclave-opt2-ambient {
+  display: none;
+}
+
+#upcoming-enclave .enclave-opt2-container {
+  max-width: 1440px;
+}
+
+#upcoming-enclave .enclave-opt2-title {
+  color: #141619;
+  font-size: clamp(2.4rem, 3.8vw, 3.6rem);
+  margin-bottom: 12px;
+}
+
+#upcoming-enclave .enclave-meta-line {
+  color: #8a6825;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+#upcoming-enclave .enclave-opt2-desc {
+  color: #3c4047;
+  margin-bottom: 32px;
+}
+
+#upcoming-enclave a.enclave-waitlist-btn,
+#upcoming-enclave a.enclave-waitlist-btn:visited {
+  background: #141619;
+  border-color: #141619;
+  color: #f5f1ea !important;
+  border-radius: 2px;
+  padding: 14px 28px;
+}
+
+#upcoming-enclave a.enclave-waitlist-btn:hover {
+  background: #8a6825;
+  border-color: #8a6825;
+  color: #ffffff !important;
+  box-shadow: 0 12px 28px rgba(20, 22, 25, 0.14);
+}
+
+#upcoming-enclave .site-plan-card {
+  background: #f7f4ee;
+  border: 1px solid rgba(20, 22, 25, 0.16);
+  border-radius: 3px;
+  padding: 28px;
+  box-shadow: 0 22px 54px rgba(20, 22, 25, 0.08);
+}
+
+#upcoming-enclave .site-plan-label {
+  color: #141619;
+  font-weight: 600;
+}
+
+#upcoming-enclave .site-plan-note {
+  color: #6a6c70;
+}
+
+#upcoming-enclave .site-plan-lot {
+  background: #ffffff;
+  border: 1px solid rgba(20, 22, 25, 0.16);
+  border-radius: 2px;
+  transition: border-color 0.22s var(--ease-architectural),
+              transform 0.22s var(--ease-architectural),
+              background-color 0.22s var(--ease-architectural);
+}
+
+#upcoming-enclave .site-plan-lot:hover {
+  border-color: #8a6825;
+  background: #fdfbf7;
+  transform: translateY(-2px);
+}
+
+#upcoming-enclave .lot-num {
+  color: #141619;
+}
+
+#upcoming-enclave .lot-status {
+  color: #8a6825;
+  font-weight: 500;
+}
+
+#upcoming-enclave .site-plan-street {
+  background: #e3ddd1;
+  color: #4b4f57;
+  border-color: rgba(20, 22, 25, 0.14);
+}
+
+#upcoming-enclave .site-plan-caption {
+  color: #555961;
+}
+
+/* 6. Our Crafted Legacy — Unboxed Architectural Gallery Diptych */
+section.showcase#showcase {
+  background: #0b0d10;
+  padding-top: clamp(92px, 9vw, 136px);
+  padding-bottom: clamp(92px, 9vw, 136px);
+}
+
+#showcase .showcase-header,
+#showcase .sample-photos {
+  max-width: 1440px;
+}
+
+#showcase .showcase-header h2 {
+  font-size: clamp(2.4rem, 3.8vw, 3.6rem);
+}
+
+#showcase .sample-photos {
+  gap: clamp(32px, 4vw, 56px);
+}
+
+#showcase .project-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+#showcase .project-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+#showcase .project-img-wrapper {
+  aspect-ratio: 16 / 10;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#showcase .project-img-wrapper img {
+  transition: transform 0.65s var(--ease-architectural);
+}
+
+#showcase .project-card:hover .project-img-wrapper img {
+  transform: scale(1.04);
+}
+
+#showcase .project-details {
+  padding: 24px 0 0;
+  background: transparent;
+  border-top: none;
+}
+
+#showcase .project-title {
+  font-size: clamp(1.8rem, 2.4vw, 2.3rem);
+  font-weight: 400;
+  color: #ffffff;
+}
+
+#showcase .view-specs-btn {
+  border-radius: 2px;
+  padding: 12px 24px;
+}
+
+/* 7. Portfolio Page Architectural Polish */
+.portfolio-hero {
+  padding-top: clamp(148px, 14vw, 196px);
+  padding-bottom: clamp(68px, 7vw, 108px);
+}
+
+.portfolio-jump-bar {
+  background: rgba(245, 241, 234, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(20, 22, 25, 0.12);
+}
+
+.bento-gallery-card {
+  border-radius: 3px;
+  border: 1px solid rgba(20, 22, 25, 0.12);
+  box-shadow: 0 24px 56px rgba(18, 20, 24, 0.08);
+}
+
+/* Responsive Adjustments for Editorial Spreads & Hero */
+@media (max-width: 960px) {
+  .hero-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  #residences .project-card,
+  #residences .project-card:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 40px 0;
+  }
+
+  #residences .project-card:nth-child(even) .project-img-wrapper,
+  #residences .project-card:nth-child(even) .project-details {
+    order: initial;
+  }
+}
+
+@media (max-width: 640px) {
+  header {
+    padding: 0 20px;
+  }
+
+  header .header-inner {
+    padding: 18px 0;
+  }
+
+  .hero {
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-bottom: 44px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 13vw, 4.2rem);
+  }
+}
+
