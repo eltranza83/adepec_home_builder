@@ -193,11 +193,25 @@ export function initCopyrightYear() {
 export function initNavMenu() {
   const header = document.querySelector("header");
   if (header) {
+    const syncHeaderHeight = () => {
+      if (header.classList.contains("is-scrolled")) {
+        document.documentElement.style.setProperty(
+          "--scrolled-header-height",
+          `${Math.round(header.getBoundingClientRect().height)}px`
+        );
+      }
+    };
     const syncHeaderState = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 36);
+      const scrolled = window.scrollY > 36;
+      header.classList.toggle("is-scrolled", scrolled);
+      if (scrolled) {
+        requestAnimationFrame(syncHeaderHeight);
+      }
     };
     syncHeaderState();
     window.addEventListener("scroll", syncHeaderState, { passive: true });
+    window.addEventListener("resize", syncHeaderHeight, { passive: true });
+    header.addEventListener("transitionend", syncHeaderHeight);
   }
 
   const menuBtn = document.getElementById("menu-btn");

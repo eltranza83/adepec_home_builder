@@ -3264,10 +3264,16 @@ section.showcase#showcase {
 }
 
 .portfolio-jump-bar {
-  background: rgba(245, 241, 234, 0.88);
+  top: var(--scrolled-header-height, 70px);
+  background: rgba(245, 241, 234, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(20, 22, 25, 0.12);
+}
+
+.portfolio-home-section,
+.sold-showcase-section {
+  scroll-margin-top: calc(var(--scrolled-header-height, 70px) + 64px);
 }
 
 .bento-gallery-card {
